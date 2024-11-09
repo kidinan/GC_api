@@ -2,6 +2,7 @@ import torch
 import gdown
 import os
 from app.models.yolov5.models.common import DetectMultiBackend
+from app.models.yolov5.utils import TryExcept  # Ensure correct import
 
 def load_yolo_model(weights_path):
     if not os.path.exists(weights_path):
