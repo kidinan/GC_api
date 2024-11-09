@@ -6,8 +6,6 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.responses import PlainTextResponse
 from PIL import Image
 from io import BytesIO
-
-# Import services
 from app.services.yolo_service import load_yolo_model, detect_lines
 from app.services.ocr_service import load_ocr_model, get_image_transform, process_ocr
 
@@ -23,7 +21,7 @@ idx_to_char = {idx: char for char, idx in char_to_idx.items()}
 
 # Load models
 yolo_model = load_yolo_model('best.pt')
-ocr_model = load_ocr_model('models/ocr_model.pth', num_classes=len(geez_char))
+ocr_model = load_ocr_model('ocr_model.pth', num_classes=len(geez_char))
 transform = get_image_transform()
 
 # Initialize FastAPI app
@@ -37,8 +35,7 @@ async def predict(file: UploadFile = File(...)):
         image = Image.open(BytesIO(contents)).convert('RGB')
         
         # Detect lines using YOLOv5
-        results = detect_lines(yolo_model, image)
-        boxes = results.xyxy[0].cpu().numpy()
+        boxes = detect_lines(yolo_model, image)
         
         # Crop lines and process with OCR model
         lines = [image.crop((int(box[0]), int(box[1]), int(box[2]), int(box[3]))) for box in boxes]

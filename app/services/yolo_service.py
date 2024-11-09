@@ -1,11 +1,18 @@
+import os
 import torch
+import gdown
 
-def load_yolo_model(model_path):
-    """Loads the YOLOv5 model."""
-    return torch.hub.load('ultralytics/yolov5', 'custom', path=model_path)
+def load_yolo_model(weights_path):
+    if not os.path.exists(weights_path):
+        # Google Drive file ID
+        file_id = '1r8CErVpjZdX58y1FzpV4admydQE4Th9a'
+        # Create the download URL
+        url = f'https://drive.google.com/uc?id={file_id}'
+        gdown.download(url, weights_path, quiet=False)
+    
+    # Load the custom YOLOv5 model from the specified local path
+    return torch.load(weights_path)
 
 def detect_lines(yolo_model, image):
-    """Detects lines using the YOLOv5 model."""
     results = yolo_model(image)
-    boxes = results.xyxy[0].cpu().numpy()
-    return boxes
+    return results.xyxy[0].cpu().numpy()
