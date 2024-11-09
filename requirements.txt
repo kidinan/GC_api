@@ -7,6 +7,4 @@ python-dotenv
 nest_asyncio
 gdown
 opencv-python-headless
-pandas
-numpy
-requests
+utils
