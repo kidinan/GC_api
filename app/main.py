@@ -1,7 +1,7 @@
 import os
 from fastapi import FastAPI
 from app.routers import predict
-from app.utils.logging import setup_logging
+from app.utils.loggin import setup_logging
 
 # Setup logging
 logger = setup_logging()

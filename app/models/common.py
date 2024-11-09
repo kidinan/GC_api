@@ -27,7 +27,7 @@ import os
 # Add the app directory to the Python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from app.utils.loggin import setup_logging
+from app.utils.loggin import setup_logging,TryExcept
 from app.utils.auth import get_api_key
 
 # Import 'ultralytics' package or install if missing
