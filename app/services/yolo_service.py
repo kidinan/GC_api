@@ -1,6 +1,6 @@
+import os
 import torch
 import gdown
-import os
 
 def load_yolo_model(weights_path):
     if not os.path.exists(weights_path):
@@ -10,8 +10,8 @@ def load_yolo_model(weights_path):
         url = f'https://drive.google.com/uc?id={file_id}'
         gdown.download(url, weights_path, quiet=False)
     
-    # Load the custom YOLOv5 model from the specified local path using torch.hub
-    return torch.hub.load('app/models/yolov5', 'custom', path=weights_path, source='local')
+    # Load the YOLOv5 model from the local path using torch.hub with force_reload=True
+    return torch.hub.load('app/models/yolov5', 'custom', path=weights_path, source='local', force_reload=True)
 
 def detect_lines(yolo_model, image):
     results = yolo_model(image)
