@@ -1,7 +1,8 @@
-torch
-torchvision
-numpy
-pillow
 fastapi
 uvicorn
+nest-asyncio
+torch
+Pillow
+torchvision
+python-dotenv
 ultralytics
