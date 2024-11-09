@@ -11,7 +11,7 @@ def load_yolo_model(weights_path):
         gdown.download(url, weights_path, quiet=False)
     
     # Load the custom YOLOv5 model from the specified local path using torch.hub
-    return torch.hub.load('ultralytics/yolov5', 'custom', path=weights_path, source='local')
+    return torch.hub.load('models/yolov5', 'custom', path=weights_path, source='local')
 
 def detect_lines(yolo_model, image):
     results = yolo_model(image)
