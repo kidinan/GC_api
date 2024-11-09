@@ -30,10 +30,6 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from app.utils.loggin import setup_logging, TryExcept
 from app.utils.auth import get_api_key
 
-# Your other imports and code here...
-
-# Your other imports and code here...
-
 # Import 'ultralytics' package or install if missing
 try:
     import ultralytics

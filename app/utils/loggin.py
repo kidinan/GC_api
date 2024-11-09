@@ -1,4 +1,3 @@
-# logging.py
 import logging
 
 def setup_logging():
@@ -21,8 +20,11 @@ def setup_logging():
 class TryExcept:
     def __enter__(self):
         # Setup code here
-        pass
+        print("Entering the block")
+        return self
     
     def __exit__(self, exc_type, exc_val, exc_tb):
         # Teardown code here
-        pass
+        if exc_type is not None:
+            print(f"An exception occurred: {exc_val}")
+        print("Exiting the block")
