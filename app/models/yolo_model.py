@@ -1,7 +1,6 @@
 import torch
 import os
 import urllib.request
-from yolov5 import YOLOv5
 
 def download_yolo_model(model_url, model_path):
     if not os.path.exists(model_path):
@@ -12,7 +11,7 @@ def download_yolo_model(model_url, model_path):
         print("Model already exists, skipping download.")
 
 def load_yolo_model():
-    yolo_model_path = os.getenv('YOLO_MODEL_PATH', 'app/models/yolo_model')
+    yolo_model_path = os.getenv('YOLO_MODEL_PATH', 'app/models/yolo_model.pt')
     yolo_model_url = os.getenv('YOLO_MODEL_URL')
 
     if not yolo_model_path:
