@@ -20,7 +20,7 @@ char_to_idx['<PAD>'] = 0
 idx_to_char = {idx: char for char, idx in char_to_idx.items()}
 
 # Load models
-yolo_model = load_yolo_model('app/models/yolov5/best.pt')
+yolo_model = load_yolo_model('app/models/best.pt')
 ocr_model = load_ocr_model('ocr_model_epoch_20.pth', num_classes=len(geez_char))
 transform = get_image_transform()
 
