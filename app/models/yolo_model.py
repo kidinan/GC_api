@@ -1,6 +1,7 @@
 import torch
 import os
 import urllib.request
+import pickle
 
 def download_yolo_model(model_url, model_path):
     if not os.path.exists(model_path):
@@ -9,6 +10,19 @@ def download_yolo_model(model_url, model_path):
         print("Download complete.")
     else:
         print("Model already exists, skipping download.")
+
+def custom_load(model_path):
+    # Custom unpickler to handle the 'models' module
+    class CustomUnpickler(pickle.Unpickler):
+        def find_class(self, module, name):
+            if module == 'models':
+                module = 'app.models'
+            return super().find_class(module, name)
+
+    with open(model_path, 'rb') as f:
+        yolo_model = CustomUnpickler(f).load()
+    
+    return yolo_model
 
 def load_yolo_model():
     yolo_model_path = os.getenv('YOLO_MODEL_PATH', 'app/models/yolo_model.pt')
@@ -25,6 +39,6 @@ def load_yolo_model():
     print(f"Loading YOLO model from {yolo_model_path}")
 
     # Load YOLO model directly from local file
-    yolo_model = torch.load(yolo_model_path, map_location=torch.device('cpu'))
+    yolo_model = custom_load(yolo_model_path)
     
     return yolo_model
