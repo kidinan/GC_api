@@ -6,3 +6,4 @@ pillow
 python-dotenv
 nest_asyncio
 gdown
+opencv-python-headless
