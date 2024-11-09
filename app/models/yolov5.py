@@ -1,6 +1,6 @@
 import torch
 import torch.nn as nn
-from models.common import Conv, BottleneckCSP, SPP, Focus, Concat, Detect
+from app.models.common import Conv, BottleneckCSP, SPP, Focus, Concat, Detect
 
 class YOLOv5(nn.Module):
     def __init__(self, nc=80, depth_multiple=0.33, width_multiple=0.50):
