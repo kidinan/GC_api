@@ -24,7 +24,7 @@ def load_yolo_model():
     
     print(f"Loading YOLO model from {yolo_model_path}")
 
-    # Load YOLOv5 model
-    model = torch.hub.load('ultralytics/yolov5', 'custom', path=yolo_model_path)
+    # Load YOLOv5 model from local weights
+    model = torch.load(yolo_model_path, map_location=torch.device('cpu'))
     
     return model
