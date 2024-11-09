@@ -11,8 +11,8 @@ def download_yolo_model(model_url, model_path):
         print("Model already exists, skipping download.")
 
 def load_yolo_model():
-    yolo_model_path = os.getenv('YOLO_MODEL_PATH', 'app/models/best.pt')  # Default to local path
-    yolo_model_url = os.getenv('YOLO_MODEL_URL')  # URL for downloading the model
+    yolo_model_path = os.getenv('YOLO_MODEL_PATH', 'app/models/yolo_model.pt')
+    yolo_model_url = os.getenv('YOLO_MODEL_URL')
 
     if not yolo_model_path:
         raise ValueError("Environment variable YOLO_MODEL_PATH is not set.")
@@ -24,7 +24,7 @@ def load_yolo_model():
     
     print(f"Loading YOLO model from {yolo_model_path}")
 
-    # Load YOLO model from local file
-    yolo_model = torch.hub.load('ultralytics/yolov5', 'custom', path=yolo_model_path, trust_repo=True)
+    # Load YOLO model directly from local file
+    yolo_model = torch.load(yolo_model_path, map_location=torch.device('cpu'))
     
     return yolo_model
