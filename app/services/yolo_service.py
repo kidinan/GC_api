@@ -1,18 +1,11 @@
 import torch
-from PIL import Image
-from io import BytesIO
-from fastapi import UploadFile
-from app.models.yolo_model import load_yolo_model
 
-# Load YOLO model
-yolo_model = load_yolo_model()
+def load_yolo_model(model_path):
+    """Loads the YOLOv5 model."""
+    return torch.hub.load('ultralytics/yolov5', 'custom', path=model_path)
 
-async def predict(file: UploadFile):
-    contents = await file.read()
-    image = Image.open(BytesIO(contents)).convert('RGB')
-    
-    # Detect lines using YOLO model
+def detect_lines(yolo_model, image):
+    """Detects lines using the YOLOv5 model."""
     results = yolo_model(image)
     boxes = results.xyxy[0].cpu().numpy()
-    
-    return results, boxes, image
+    return boxes
