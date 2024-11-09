@@ -1,3 +1,4 @@
+# logging.py
 import logging
 
 def setup_logging():
@@ -16,3 +17,12 @@ def setup_logging():
     # Get the root logger
     logger = logging.getLogger("app")
     return logger
+
+class TryExcept:
+    def __enter__(self):
+        # Setup code here
+        pass
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        # Teardown code here
+        pass
