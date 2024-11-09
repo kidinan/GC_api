@@ -21,6 +21,16 @@ import torch
 import torch.nn as nn
 from PIL import Image
 from torch.cuda import amp
+import sys
+import os
+
+# Add the app directory to the Python path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from app.utils.loggin import setup_logging
+from app.utils.auth import get_api_key
+
+# Your other imports and code here...
 
 # Import 'ultralytics' package or install if missing
 try:
