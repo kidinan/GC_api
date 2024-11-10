@@ -11,4 +11,3 @@ opencv-python-headless
 pandas
 numpy
 requests
-utils
