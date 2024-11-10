@@ -1,3 +1,6 @@
+
+import sys
+sys.path.insert(0, '/opt/render/project/src')
 import nest_asyncio
 nest_asyncio.apply()
 
